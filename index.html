@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agrinho - Nota 10</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#f3fff3;
+color:#1b1b1b;
+}
+
+header{
+background:linear-gradient(135deg,#1b5e20,#43a047);
+color:white;
+text-align:center;
+padding:45px;
+}
+
+header h1{margin:0;font-size:2.7em}
+
+nav{
+background:#2e7d32;
+text-align:center;
+padding:10px;
+position:sticky;
+top:0;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:10px;
+font-weight:bold;
+}
+
+section{
+max-width:1000px;
+margin:auto;
+padding:25px;
+}
+
+h2{
+color:#1b5e20;
+border-left:6px solid #2e7d32;
+padding-left:10px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:15px 0;
+border-radius:12px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+line-height:1.7;
+}
+
+img{
+width:100%;
+border-radius:12px;
+margin-top:10px;
+}
+
+button{
+background:#2e7d32;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+margin:5px;
+}
+
+button:hover{
+background:#145a1a;
+}
+
+/* PERSONAGEM */
+#bot{
+position:fixed;
+bottom:15px;
+right:15px;
+width:240px;
+background:white;
+padding:12px;
+border-radius:12px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+#robo{
+font-size:40px;
+text-align:center;
+}
+
+/* RESULTADOS */
+#res{
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌱 AGRINHO 2026</h1>
+<p>Agro Forte, Futuro Sustentável</p>
+</header>
+
+<nav>
+<a href="#intro">Introdução</a>
+<a href="#agro">Agronegócio</a>
+<a href="#faep">FAEP</a>
+<a href="#amb">Meio Ambiente</a>
+<a href="#jogos">Jogos</a>
+</nav>
+
+<section id="intro">
+
+<h2>🌾 Introdução</h2>
+
+<div class="card">
+O Agrinho é um projeto educacional que aproxima o campo da cidade,
+mostrando a importância da agricultura para a produção de alimentos e para o desenvolvimento sustentável.
+Ele incentiva o respeito à natureza e o uso consciente dos recursos naturais.
+</div>
+
+<img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1000">
+
+</section>
+
+<section id="agro">
+
+<h2>🚜 Agronegócio</h2>
+
+<div class="card">
+O agronegócio é responsável pela produção de grande parte dos alimentos consumidos no Brasil e no mundo.
+Ele envolve desde o plantio até a distribuição dos alimentos.
+</div>
+
+<div class="card">
+Com a tecnologia, o campo ficou mais moderno.
+Hoje são usados drones, sensores e máquinas inteligentes que aumentam a produção e reduzem impactos ambientais.
+</div>
+
+<img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=1000">
+
+</section>
+
+<section id="faep">
+
+<h2>🏢 FAEP</h2>
+
+<div class="card">
+A FAEP (Federação da Agricultura do Estado do Paraná) representa os produtores rurais e fortalece o agronegócio.
+Ela apoia educação, inovação e sustentabilidade no campo.
+</div>
+
+<div class="card">
+Através de projetos como o Agrinho, a FAEP ajuda estudantes a entenderem a importância do campo para a sociedade.
+</div>
+
+</section>
+
+<section id="amb">
+
+<h2>🌳 Meio Ambiente</h2>
+
+<div class="card">
+Preservar o meio ambiente é essencial para garantir água limpa, solo fértil e ar puro para as próximas gerações.
+</div>
+
+<div class="card">
+A agricultura sustentável busca produzir alimentos sem destruir a natureza,
+usando práticas como reflorestamento, rotação de culturas e uso consciente da água.
+</div>
+
+<img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1000">
+
+</section>
+
+<section id="jogos">
+
+<h2>🎮 Jogos Educativos</h2>
+
+<div class="card">
+<h3>🌱 Plantar Árvores</h3>
+<button onclick="plantar()">Plantar</button>
+<p id="arvores">0 árvores plantadas</p>
+</div>
+
+<div class="card">
+<h3>❓ Quiz</h3>
+<p>O que ajuda o meio ambiente?</p>
+
+<button onclick="quiz(true)">🌳 Reflorestar</button>
+<button onclick="quiz(false)">🔥 Desmatar</button>
+
+<p id="res">---</p>
+<p>Pontos: <span id="pontos">0</span></p>
+</div>
+
+</section>
+
+<footer style="text-align:center;padding:20px;background:#1b5e20;color:white;">
+🌱 Projeto Agrinho - Nota 10
+</footer>
+
+<!-- PERSONAGEM -->
+<div id="bot">
+<div id="robo">🤖</div>
+<p id="fala">Olá! Eu sou seu guia!</p>
+<button onclick="falar()">Falar</button>
+</div>
+
+<script>
+
+let arvores = 0;
+let pontos = 0;
+
+function plantar(){
+arvores++;
+document.getElementById("arvores").innerHTML =
+arvores + " árvores 🌳";
+}
+
+function quiz(certa){
+if(certa){
+pontos++;
+document.getElementById("res").innerHTML="✅ Correto!";
+}else{
+document.getElementById("res").innerHTML="❌ Errado!";
+}
+document.getElementById("pontos").innerHTML=pontos;
+}
+
+function falar(){
+
+let msgs=[
+"O agro e a natureza precisam caminhar juntos!",
+"A FAEP apoia o desenvolvimento rural!",
+"Preservar o meio ambiente é essencial!",
+"O Agrinho ensina sustentabilidade!"
+];
+
+document.getElementById("fala").innerHTML =
+msgs[Math.floor(Math.random()*msgs.length)];
+}
+
+</script>
+
+</body>
+</html>
